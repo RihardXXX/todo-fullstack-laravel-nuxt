@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: todo-backend
+    container_name: todo-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+      # Origin(s) allowed by CORS — must match where the SPA is served from.
+      FRONTEND_URL: http://localhost:3000
+    healthcheck:
+      test: ["CMD-SHELL", "php -r \"exit(@file_get_contents('http://127.0.0.1:8000/up') !== false ? 0 : 1);\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Where the browser reaches the API (host-mapped port).
+        NUXT_PUBLIC_API_BASE: http://localhost:8000/api
+    image: todo-frontend
+    container_name: todo-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy

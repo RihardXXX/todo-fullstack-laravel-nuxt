@@ -1,0 +1,30 @@
+{
+  "name": "todo-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.0.0",
+    "@pinia/nuxt": "^0.11.0",
+    "@vueuse/nuxt": "^13.0.0",
+    "nuxt": "^4.0.0",
+    "pinia": "^3.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.0",
+    "@nuxt/eslint": "^1.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.6.0",
+    "vue-tsc": "^2.2.0"
+  }
+}
